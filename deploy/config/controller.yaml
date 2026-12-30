@@ -1,0 +1,23 @@
+# Controller loop, safety watchdog, and DDS transport settings for wild_real_cpp.
+
+control:
+  frequency_hz: 500
+  log_frequency_hz: 100
+  state_timeout_s: 0.10
+  stand_duration_s: 2.0
+  policy_blend_s: 0.5
+  command_slew_rate: 1.0
+
+safety:
+  joint_margin_rad: 0.10
+  max_motor_temperature_c: 85.0
+  max_joint_error_rad: 0.8
+  joint_error_time_s: 0.20
+
+dds:
+  real:
+    domain_id: 0
+    interface: eth0
+  sim:
+    domain_id: 1
+    interface: lo

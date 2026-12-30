@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# Training logs, large checkpoints & run artifacts
+logs/
+outputs/
+wandb/
+*.pt
+*.pth
+*.mp4
+*.avi
+*.gif
+!docs/assets/*.gif
+!docs/assets/*.mp4
+
+# Backups & editor junk
+*.bak
+*.bak*
+*.orig
+*.swp
+*~
+.DS_Store
+.vscode/
+.idea/
+
+# Procedurally generated MuJoCo scene artifacts (auto-generated on startup)
+sim_eval/go2_assets/scene_realistic_park.xml
+sim_eval/go2_assets/assets/realistic_park_hf.png
+sim_eval/go2_assets/assets/realistic_park_tex.png

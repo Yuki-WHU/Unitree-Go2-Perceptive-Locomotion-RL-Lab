@@ -1,0 +1,25 @@
+# Deployment config for Unitree Go2 Perceptive Locomotion Student (Miki et al. 2022).
+# Matches training & MuJoCo eval: kp=30.0, kd=1.0, scale=0.25.
+
+joint_ids_map: [3, 0, 9, 6, 4, 1, 10, 7, 5, 2, 11, 8]
+step_dt: 0.02
+default_joint_pos_policy: [0.1, -0.1, 0.1, -0.1, 0.8, 0.8, 1.0, 1.0, -1.5, -1.5, -1.5, -1.5]
+
+gains:
+  policy: {kp: 30.0, kd: 1.0}
+
+action:
+  scale: 0.25
+  clip: 10.0
+
+command:
+  default: [0.0, 0.0, 0.0]
+  max_vx: 0.8
+  max_vy: 0.35
+  max_wz: 1.0
+  # Active stick travel (|stick| > deadzone) maps linearly onto [floor, max]
+  # so light stick pushes trigger immediate walking/turning without static-friction lag.
+  # Centred stick still commands 0.
+  floor_vx: 0.25
+  floor_vy: 0.15
+  floor_wz: 0.50

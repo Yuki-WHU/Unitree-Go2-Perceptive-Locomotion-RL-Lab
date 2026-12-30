@@ -1,0 +1,19 @@
+Unitree Go2 Perceptive Locomotion RL Lab
+Copyright 2025-2026 Yuki-WHU
+
+This repository is derived from and modifies the following open-source projects:
+
+1. unitree_rl_lab (https://github.com/unitreerobotics/unitree_rl_lab)
+   Licensed under the Apache License, Version 2.0.
+   Modifications: Added Go2 perceptive locomotion Teacher/Student environments,
+   analytical FTG+IK action space, sagittal symmetry augmentation, belief-GRU
+   distillation, MuJoCo evaluation suite, and C++ deployment skeleton.
+
+2. IsaacLab (https://github.com/isaac-sim/IsaacLab)
+   Copyright 2022-2025 The Isaac Lab Project Developers.
+   Licensed under the BSD-3-Clause License (full text in `LICENSES/BSD-3-Clause-IsaacLab.txt`).
+
+3. MuJoCo Menagerie — unitree_go2 model (https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2)
+   MJCF and mesh assets in `sim_eval/go2_assets/` (`go2.xml`, `assets/*.obj`)
+   originate from `mujoco_menagerie` (Unitree Robotics, BSD-3-Clause License;
+   full text in `sim_eval/go2_assets/LICENSE`).

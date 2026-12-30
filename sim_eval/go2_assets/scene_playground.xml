@@ -1,0 +1,118 @@
+<mujoco model="go2_playground">
+  <include file="go2.xml"/>
+  <statistic center="0 0 0.3" extent="2.5"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="130" elevation="-22"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.22 0.30 0.38" rgb2="0.14 0.20 0.28" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.15"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_u0" type="box" pos="1.750 0 0.0700" size="0.15 1.4 0.0700" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_u1" type="box" pos="2.050 0 0.1400" size="0.15 1.4 0.1400" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_u2" type="box" pos="2.350 0 0.2100" size="0.15 1.4 0.2100" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_u3" type="box" pos="2.650 0 0.2800" size="0.15 1.4 0.2800" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_u4" type="box" pos="2.950 0 0.3500" size="0.15 1.4 0.3500" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_u5" type="box" pos="3.250 0 0.4200" size="0.15 1.4 0.4200" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_u6" type="box" pos="3.550 0 0.4900" size="0.15 1.4 0.4900" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_u7" type="box" pos="3.850 0 0.5600" size="0.15 1.4 0.5600" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_top" type="box" pos="4.750 0 0.5600" size="0.75 1.4 0.5600" rgba="0.58 0.64 0.56 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_d0" type="box" pos="5.650 0 0.4900" size="0.15 1.4 0.4900" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_d1" type="box" pos="5.950 0 0.4200" size="0.15 1.4 0.4200" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_d2" type="box" pos="6.250 0 0.3500" size="0.15 1.4 0.3500" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_d3" type="box" pos="6.550 0 0.2800" size="0.15 1.4 0.2800" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_d4" type="box" pos="6.850 0 0.2100" size="0.15 1.4 0.2100" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_d5" type="box" pos="7.150 0 0.1400" size="0.15 1.4 0.1400" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="s14_d6" type="box" pos="7.450 0 0.0700" size="0.15 1.4 0.0700" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_0" type="box" pos="0 2.361 0.0975" size="1.4 0.161 0.0975" rgba="0.90 0.82 0.74 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_1" type="box" pos="0 2.683 0.1775" size="1.4 0.161 0.1775" rgba="0.62 0.46 0.34 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_2" type="box" pos="0 3.005 0.2575" size="1.4 0.161 0.2575" rgba="0.90 0.82 0.74 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_3" type="box" pos="0 3.327 0.3375" size="1.4 0.161 0.3375" rgba="0.62 0.46 0.34 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_4" type="box" pos="0 3.649 0.4175" size="1.4 0.161 0.4175" rgba="0.90 0.82 0.74 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_5" type="box" pos="0 3.971 0.4975" size="1.4 0.161 0.4975" rgba="0.62 0.46 0.34 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_6" type="box" pos="0 4.293 0.5775" size="1.4 0.161 0.5775" rgba="0.90 0.82 0.74 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_7" type="box" pos="0 4.615 0.6575" size="1.4 0.161 0.6575" rgba="0.62 0.46 0.34 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_8" type="box" pos="0 4.937 0.7375" size="1.4 0.161 0.7375" rgba="0.90 0.82 0.74 1" friction="1.0 0.005 0.0001"/>
+    <geom name="sr_top" type="box" pos="0 5.998 0.7375" size="1.4 0.9 0.7375" rgba="0.58 0.64 0.56 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_0_0" type="box" pos="-1.520 -2.190 0.0603" size="0.190 0.190 0.0603" rgba="0.70 0.70 0.75 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_0_1" type="box" pos="-1.520 -2.570 0.0385" size="0.190 0.190 0.0385" rgba="0.60 0.60 0.65 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_0_2" type="box" pos="-1.520 -2.950 0.0658" size="0.190 0.190 0.0658" rgba="0.73 0.73 0.78 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_0_3" type="box" pos="-1.520 -3.330 0.0553" size="0.190 0.190 0.0553" rgba="0.68 0.68 0.73 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_0_4" type="box" pos="-1.520 -3.710 0.0161" size="0.190 0.190 0.0161" rgba="0.50 0.50 0.55 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_0_5" type="box" pos="-1.520 -4.090 0.0734" size="0.190 0.190 0.0734" rgba="0.76 0.76 0.81 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_0_6" type="box" pos="-1.520 -4.470 0.0595" size="0.190 0.190 0.0595" rgba="0.70 0.70 0.75 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_0_7" type="box" pos="-1.520 -4.850 0.0611" size="0.190 0.190 0.0611" rgba="0.71 0.71 0.76 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_1_0" type="box" pos="-1.140 -2.190 0.0183" size="0.190 0.190 0.0183" rgba="0.51 0.51 0.56 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_1_1" type="box" pos="-1.140 -2.570 0.0393" size="0.190 0.190 0.0393" rgba="0.60 0.60 0.65 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_1_2" type="box" pos="-1.140 -2.950 0.0341" size="0.190 0.190 0.0341" rgba="0.58 0.58 0.63 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_1_3" type="box" pos="-1.140 -3.330 0.0702" size="0.190 0.190 0.0702" rgba="0.75 0.75 0.80 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_1_4" type="box" pos="-1.140 -3.710 0.0519" size="0.190 0.190 0.0519" rgba="0.66 0.66 0.71 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_1_5" type="box" pos="-1.140 -4.090 0.0635" size="0.190 0.190 0.0635" rgba="0.72 0.72 0.77 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_1_6" type="box" pos="-1.140 -4.470 0.0388" size="0.190 0.190 0.0388" rgba="0.60 0.60 0.65 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_1_7" type="box" pos="-1.140 -4.850 0.0248" size="0.190 0.190 0.0248" rgba="0.54 0.54 0.59 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_2_0" type="box" pos="-0.760 -2.190 0.0460" size="0.190 0.190 0.0460" rgba="0.63 0.63 0.68 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_2_1" type="box" pos="-0.760 -2.570 0.0141" size="0.190 0.190 0.0141" rgba="0.49 0.49 0.54 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_2_2" type="box" pos="-0.760 -2.950 0.0638" size="0.190 0.190 0.0638" rgba="0.72 0.72 0.77 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_2_3" type="box" pos="-0.760 -3.330 0.0511" size="0.190 0.190 0.0511" rgba="0.66 0.66 0.71 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_2_4" type="box" pos="-0.760 -3.710 0.0593" size="0.190 0.190 0.0593" rgba="0.70 0.70 0.75 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_2_5" type="box" pos="-0.760 -4.090 0.0330" size="0.190 0.190 0.0330" rgba="0.57 0.57 0.62 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_2_6" type="box" pos="-0.760 -4.470 0.0731" size="0.190 0.190 0.0731" rgba="0.76 0.76 0.81 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_2_7" type="box" pos="-0.760 -4.850 0.0681" size="0.190 0.190 0.0681" rgba="0.74 0.74 0.79 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_3_0" type="box" pos="-0.380 -2.190 0.0606" size="0.190 0.190 0.0606" rgba="0.70 0.70 0.75 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_3_1" type="box" pos="-0.380 -2.570 0.0227" size="0.190 0.190 0.0227" rgba="0.53 0.53 0.58 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_3_2" type="box" pos="-0.380 -2.950 0.0403" size="0.190 0.190 0.0403" rgba="0.61 0.61 0.66 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_3_3" type="box" pos="-0.380 -3.330 0.0128" size="0.190 0.190 0.0128" rgba="0.48 0.48 0.53 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_3_4" type="box" pos="-0.380 -3.710 0.0200" size="0.190 0.190 0.0200" rgba="0.51 0.51 0.56 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_3_5" type="box" pos="-0.380 -4.090 0.0544" size="0.190 0.190 0.0544" rgba="0.67 0.67 0.72 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_3_6" type="box" pos="-0.380 -4.470 0.0584" size="0.190 0.190 0.0584" rgba="0.69 0.69 0.74 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_3_7" type="box" pos="-0.380 -4.850 0.0729" size="0.190 0.190 0.0729" rgba="0.76 0.76 0.81 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_4_0" type="box" pos="0.000 -2.190 0.0312" size="0.190 0.190 0.0312" rgba="0.57 0.57 0.62 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_4_1" type="box" pos="0.000 -2.570 0.0341" size="0.190 0.190 0.0341" rgba="0.58 0.58 0.63 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_4_2" type="box" pos="0.000 -2.950 0.0405" size="0.190 0.190 0.0405" rgba="0.61 0.61 0.66 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_4_3" type="box" pos="0.000 -3.330 0.0223" size="0.190 0.190 0.0223" rgba="0.52 0.52 0.57 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_4_4" type="box" pos="0.000 -3.710 0.0184" size="0.190 0.190 0.0184" rgba="0.51 0.51 0.56 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_4_5" type="box" pos="0.000 -4.090 0.0409" size="0.190 0.190 0.0409" rgba="0.61 0.61 0.66 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_4_6" type="box" pos="0.000 -4.470 0.0247" size="0.190 0.190 0.0247" rgba="0.54 0.54 0.59 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_4_7" type="box" pos="0.000 -4.850 0.0535" size="0.190 0.190 0.0535" rgba="0.67 0.67 0.72 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_5_0" type="box" pos="0.380 -2.190 0.0384" size="0.190 0.190 0.0384" rgba="0.60 0.60 0.65 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_5_1" type="box" pos="0.380 -2.570 0.0641" size="0.190 0.190 0.0641" rgba="0.72 0.72 0.77 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_5_2" type="box" pos="0.380 -2.950 0.0555" size="0.190 0.190 0.0555" rgba="0.68 0.68 0.73 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_5_3" type="box" pos="0.380 -3.330 0.0303" size="0.190 0.190 0.0303" rgba="0.56 0.56 0.61 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_5_4" type="box" pos="0.380 -3.710 0.0641" size="0.190 0.190 0.0641" rgba="0.72 0.72 0.77 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_5_5" type="box" pos="0.380 -4.090 0.0623" size="0.190 0.190 0.0623" rgba="0.71 0.71 0.76 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_5_6" type="box" pos="0.380 -4.470 0.0352" size="0.190 0.190 0.0352" rgba="0.58 0.58 0.63 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_5_7" type="box" pos="0.380 -4.850 0.0287" size="0.190 0.190 0.0287" rgba="0.55 0.55 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_6_0" type="box" pos="0.760 -2.190 0.0544" size="0.190 0.190 0.0544" rgba="0.67 0.67 0.72 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_6_1" type="box" pos="0.760 -2.570 0.0191" size="0.190 0.190 0.0191" rgba="0.51 0.51 0.56 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_6_2" type="box" pos="0.760 -2.950 0.0230" size="0.190 0.190 0.0230" rgba="0.53 0.53 0.58 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_6_3" type="box" pos="0.760 -3.330 0.0105" size="0.190 0.190 0.0105" rgba="0.47 0.47 0.52 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_6_4" type="box" pos="0.760 -3.710 0.0612" size="0.190 0.190 0.0612" rgba="0.71 0.71 0.76 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_6_5" type="box" pos="0.760 -4.090 0.0532" size="0.190 0.190 0.0532" rgba="0.67 0.67 0.72 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_6_6" type="box" pos="0.760 -4.470 0.0558" size="0.190 0.190 0.0558" rgba="0.68 0.68 0.73 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_6_7" type="box" pos="0.760 -4.850 0.0607" size="0.190 0.190 0.0607" rgba="0.70 0.70 0.75 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_7_0" type="box" pos="1.140 -2.190 0.0398" size="0.190 0.190 0.0398" rgba="0.61 0.61 0.66 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_7_1" type="box" pos="1.140 -2.570 0.0470" size="0.190 0.190 0.0470" rgba="0.64 0.64 0.69 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_7_2" type="box" pos="1.140 -2.950 0.0191" size="0.190 0.190 0.0191" rgba="0.51 0.51 0.56 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_7_3" type="box" pos="1.140 -3.330 0.0174" size="0.190 0.190 0.0174" rgba="0.50 0.50 0.55 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_7_4" type="box" pos="1.140 -3.710 0.0534" size="0.190 0.190 0.0534" rgba="0.67 0.67 0.72 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_7_5" type="box" pos="1.140 -4.090 0.0406" size="0.190 0.190 0.0406" rgba="0.61 0.61 0.66 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_7_6" type="box" pos="1.140 -4.470 0.0467" size="0.190 0.190 0.0467" rgba="0.64 0.64 0.69 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_7_7" type="box" pos="1.140 -4.850 0.0597" size="0.190 0.190 0.0597" rgba="0.70 0.70 0.75 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_8_0" type="box" pos="1.520 -2.190 0.0513" size="0.190 0.190 0.0513" rgba="0.66 0.66 0.71 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_8_1" type="box" pos="1.520 -2.570 0.0460" size="0.190 0.190 0.0460" rgba="0.63 0.63 0.68 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_8_2" type="box" pos="1.520 -2.950 0.0463" size="0.190 0.190 0.0463" rgba="0.64 0.64 0.69 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_8_3" type="box" pos="1.520 -3.330 0.0298" size="0.190 0.190 0.0298" rgba="0.56 0.56 0.61 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_8_4" type="box" pos="1.520 -3.710 0.0120" size="0.190 0.190 0.0120" rgba="0.48 0.48 0.53 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_8_5" type="box" pos="1.520 -4.090 0.0384" size="0.190 0.190 0.0384" rgba="0.60 0.60 0.65 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_8_6" type="box" pos="1.520 -4.470 0.0239" size="0.190 0.190 0.0239" rgba="0.53 0.53 0.58 1" friction="1.0 0.005 0.0001"/>
+    <geom name="bx_8_7" type="box" pos="1.520 -4.850 0.0366" size="0.190 0.190 0.0366" rgba="0.59 0.59 0.64 1" friction="1.0 0.005 0.0001"/>
+    <geom name="box12" type="box" pos="-2.0 0.6 0.06" size="0.45 0.45 0.06" rgba="0.35 0.65 0.45 1" friction="1.0 0.005 0.0001"/>
+    <geom name="box16" type="box" pos="-2.0 -0.6 0.08" size="0.45 0.45 0.08" rgba="0.75 0.45 0.35 1" friction="1.0 0.005 0.0001"/>
+  </worldbody>
+</mujoco>

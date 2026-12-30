@@ -1,0 +1,56 @@
+# Unitree Go2 robot description and hardware safety limits.
+# Joint order is the SDK motor index order used in LowCmd / LowState:
+#   0..2   FR: hip, thigh, calf
+#   3..5   FL: hip, thigh, calf
+#   6..8   RR: hip, thigh, calf
+#   9..11  RL: hip, thigh, calf
+#
+# Always verify joint directions on a suspended robot before running any policy.
+
+joint_names:
+  - FR_hip_joint
+  - FR_thigh_joint
+  - FR_calf_joint
+  - FL_hip_joint
+  - FL_thigh_joint
+  - FL_calf_joint
+  - RR_hip_joint
+  - RR_thigh_joint
+  - RR_calf_joint
+  - RL_hip_joint
+  - RL_thigh_joint
+  - RL_calf_joint
+
+# Nominal pose used by the trained policy, already converted to SDK motor order
+# (FR, FL, RR, RL x hip, thigh, calf). Source: deploy.yaml default_joint_pos.
+nominal_joint_pos: [-0.1, 0.8, -1.5,
+                    0.1, 0.8, -1.5,
+                    -0.1, 1.0, -1.5,
+                    0.1, 1.0, -1.5]
+
+# Limits from go2_description.urdf (rad, N*m, rad/s).
+joint_limits:
+  hip:   [-1.0472, 1.0472]
+  thigh: [-1.5708, 3.4907]   # rear thighs are wider; see rear_thigh below
+  rear_thigh: [-0.5236, 4.5379]
+  calf:  [-2.7227, -0.83776]
+torque_limits: [23.7, 23.7, 45.43,
+                23.7, 23.7, 45.43,
+                23.7, 23.7, 45.43,
+                23.7, 23.7, 45.43]
+velocity_limits: [30.1, 30.1, 15.70,
+                  30.1, 30.1, 15.70,
+                  30.1, 30.1, 15.70,
+                  30.1, 30.1, 15.70]
+
+# Gains. stand_* follow the official go2_stand_example; policy_* follow the
+# Go2 RL training defaults. Keep policy gains identical to training.
+gains:
+  damp:   {kp: 0.0, kd: 3.0}
+  stand:
+    kp: 60.0
+    kd: 5.0
+    # official Go2 FixStand gains, hip / thigh / calf per leg
+    kp_per_joint: [60, 80, 80, 60, 80, 80, 60, 80, 80, 60, 80, 80]
+    kd_per_joint: [5, 4, 4, 5, 4, 4, 5, 4, 4, 5, 4, 4]
+  policy: {kp: 30.0, kd: 1.0}   # Must match training & policy.yaml (kp=30.0, kd=1.0)

@@ -1,0 +1,7 @@
+# Standalone dependencies for the interactive MuJoCo 3D simulator (sim_eval/)
+# Note: tkinter is part of Python's standard library (on Ubuntu/Debian: sudo apt install python3-tk)
+mujoco>=3.0.0
+onnxruntime>=1.16.0
+numpy>=1.24.0
+pillow>=10.0.0
+scipy>=1.10.0

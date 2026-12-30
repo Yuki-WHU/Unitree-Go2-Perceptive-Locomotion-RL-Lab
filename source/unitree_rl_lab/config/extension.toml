@@ -1,0 +1,25 @@
+[package]
+
+# Semantic Versioning is used: https://semver.org/
+version = "0.1.0"
+
+# Description
+category = "isaaclab"
+readme  = "README.md"
+
+title = "Unitree Go2 Perceptive Locomotion RL Lab"
+author = "Yuki-WHU"
+maintainer = "Yuki-WHU"
+description = "Perceptive locomotion RL environments for Unitree Go2 (forked from unitreerobotics/unitree_rl_lab)"
+repository = "https://github.com/Yuki-WHU/Unitree-Go2-Perceptive-Locomotion-RL-Lab"
+keywords = ["unitree-go2", "perceptive-locomotion", "isaaclab", "rl"]
+
+[dependencies]
+"isaaclab" = {}
+"isaaclab_assets" = {}
+"isaaclab_mimic" = {}
+"isaaclab_rl" = {}
+"isaaclab_tasks" = {}
+
+[[python.module]]
+name = "unitree_rl_lab"

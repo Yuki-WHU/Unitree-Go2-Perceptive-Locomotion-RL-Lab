@@ -1,0 +1,30 @@
+<mujoco model="go2 clean scene">
+  <include file="go2.xml"/>
+  <statistic center="0 0 0.1" extent="0.8"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-130" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" friction="1.0 0.005 0.0001"/>
+      <geom name="top_plat" type="box" pos="-0.25 0 0.8975" size="1.25 2.0 0.8975" rgba="0.58 0.64 0.56 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_0" type="box" pos="1.161 0 0.8175" size="0.161 2.0 0.8175" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_1" type="box" pos="1.483 0 0.7375" size="0.161 2.0 0.7375" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_2" type="box" pos="1.805 0 0.6575" size="0.161 2.0 0.6575" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_3" type="box" pos="2.127 0 0.5775" size="0.161 2.0 0.5775" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_4" type="box" pos="2.449 0 0.4975" size="0.161 2.0 0.4975" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_5" type="box" pos="2.771 0 0.4175" size="0.161 2.0 0.4175" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_6" type="box" pos="3.093 0 0.3375" size="0.161 2.0 0.3375" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_7" type="box" pos="3.415 0 0.2575" size="0.161 2.0 0.2575" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_8" type="box" pos="3.737 0 0.1775" size="0.161 2.0 0.1775" rgba="0.84 0.86 0.90 1" friction="1.0 0.005 0.0001"/>
+    <geom name="dn_9" type="box" pos="4.059 0 0.0975" size="0.161 2.0 0.0975" rgba="0.34 0.46 0.60 1" friction="1.0 0.005 0.0001"/>
+  </worldbody>
+</mujoco>
